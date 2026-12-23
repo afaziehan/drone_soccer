@@ -24,7 +24,11 @@ repository.
 
 ---
 
-## 1. Background: the game (from `Dron futbol en.pdf`)
+## 1. Background: the game
+
+The full game rules are in [`Dron futbol en.pdf`](Dron%20futbol%20en.pdf) in this repository
+(teams, drone specifications, playing field, game time, scoring and refereeing). The points that matter for
+this analysis are summarised below.
 
 * Two teams of 3 drones each (2 attackers + 1 defender), in a fully netted
   cage of 6 × 3 × 3 m.
@@ -32,6 +36,9 @@ repository.
 * The goal is an **air ring 40 cm in diameter**, 2–2.5 m high.
 * *"A goal is counted only if the drone completely passes through the goal
   ring. Goals are automatically recorded by a sensor system."*
+* The venue of the analysed dataset deviates from the regulation cage: its netted field
+  is 8 × 4 m, with the two rings on the centre line 6 m apart, 1 m from each end net
+  (see `drone_soccer.jpeg` and *Field geometry and calibration* below).
 
 The key observation in the footage: the goal ring is an LED hoop that glows
 **white** and turns **red** for about 1–2 s when the sensor registers a goal.
