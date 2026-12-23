@@ -1,0 +1,46 @@
+%% Standalone source of a figure in main.tex. Build the PDF next to it with
+%%   tectonic fig_NAME.tex   (or pdflatex), then copy it to ../fig_NAME.pdf.
+%% Precompiled so that Overleaf does not have to run TikZ on every compile.
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\input{../../tables/numbers.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.72cm,y=0.72cm,font=\small]
+  % field (x from the left end net, y from the centre line)
+  \fill[green!6] (0,-2) rectangle (8,2);
+  \draw[thick] (0,-2) rectangle (8,2);
+  \draw[densely dashed, gray] (0,0) -- (8,0);
+  \draw[dotted, gray] (4,-2) -- (4,2);
+  % rings (seen from above)
+  \draw[line width=2.2pt, red!70!black] (1,-0.2) -- (1,0.2);
+  \draw[line width=2.2pt, red!70!black] (7,-0.2) -- (7,0.2);
+  \node[above] at (1,0.25) {ring L};
+  \node[above] at (7,0.25) {ring R};
+  % dimensions
+  % (all along-field dimensions above the field, clear of the camera's view cone)
+  \draw[<->] (0,3.4) -- node[above] {\SI{\FieldLen}{m}} (8,3.4);
+  \draw[<->] (1,2.5) -- node[above] {\SI{\RingSep}{m}} (7,2.5);
+  \draw[<->] (0,2.5) -- node[above] {\SI{1}{m}} (1,2.5);
+  \draw[gray, thin] (1,0.95) -- (1,2.6) (7,0.95) -- (7,2.6);
+  \draw[<->] (8.5,-2) -- node[right] {\SI{\FieldWidth}{m}} (8.5,2);
+  % camera and field of view
+  \coordinate (cam) at (\CamXfig,\CamYfig);
+  \coordinate (mid) at (4,0);
+  \path let \p1 = ($(mid)-(cam)$), \n1 = {atan2(\y1,\x1)} in
+    coordinate (a) at ($(cam)+(\n1+\HFOVhalf:30)$)
+    coordinate (b) at ($(cam)+(\n1-\HFOVhalf:30)$);
+  \begin{scope}
+    \clip (-8,-6) rectangle (8,2);   % the view ends at the far end net and the side net
+    \fill[blue!40, opacity=0.15] (cam) -- (a) -- (b) -- cycle;
+    \draw[blue!60!black, thin] (cam) -- (a) (cam) -- (b);
+  \end{scope}
+  \fill[blue!60!black] (cam) circle (3pt);
+  \node[below, align=center, text width=3.2cm] at (cam) {camera (median\\calibrated position)};
+\end{tikzpicture}
+\end{document}

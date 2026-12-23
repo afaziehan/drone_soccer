@@ -1,0 +1,32 @@
+%% Standalone source of a figure in main.tex. Build the PDF next to it with
+%%   tectonic fig_NAME.tex   (or pdflatex), then copy it to ../fig_NAME.pdf.
+%% Precompiled so that Overleaf does not have to run TikZ on every compile.
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\input{../../tables/numbers.tex}
+\begin{document}
+\begin{tikzpicture}[
+  node distance=4mm and 6mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=9mm, text width=27mm, fill=gray!6},
+  ro/.style={box, fill=blue!8, draw=blue!50!black},
+  arr/.style={-{Latex[length=2mm]}, thick, gray!70!black}]
+  \node[box] (v) {Match video\\(hand-held)};
+  \node[box, right=of v] (s) {1. Stabilisation\\ORB + RANSAC};
+  \node[box, right=of s] (r) {2--3. Goal rings\\\& goal light};
+  \node[box, right=of r] (d) {4--5. Drone detection\\\& tracking};
+  \node[ro, below=9mm of d] (ro1) {7. \textbf{RO1}\\Fragment linking,\\smoothing, metric\\coordinates};
+  \node[ro, left=of ro1] (ro2) {8. \textbf{RO2}\\Flight-performance\\metrics \& indices};
+  \node[ro, left=of ro2] (ro3) {9. \textbf{RO3}\\Primitives, patterns,\\control variation};
+  \node[box, left=of ro3] (g) {6. Goal events \&\\striker sequences};
+  \draw[arr] (v) -- (s); \draw[arr] (s) -- (r); \draw[arr] (r) -- (d);
+  \draw[arr] (d) -- (ro1); \draw[arr] (ro1) -- (ro2); \draw[arr] (ro2) -- (ro3);
+  \draw[arr] (r.south) |- ++(0,-4mm) -| (g.north);
+  \draw[arr] (g.south) |- ++(0,-5mm) -| (ro2.south);
+\end{tikzpicture}
+\end{document}
