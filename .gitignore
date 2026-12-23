@@ -13,7 +13,6 @@ __pycache__/
 .ipynb_checkpoints/
 
 # third-party regulations document (not redistributed)
-Dron futbol en.pdf
 
 # manuscript: only the scripts that regenerate its numbers, tables and drawings are public
 paper/*
